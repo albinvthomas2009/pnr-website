@@ -18,16 +18,20 @@ export class Library {
         return response.json() as Promise<FurnitureAssetManifest>;
       })
       .then((data) => {
+        const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+        const prefix = `${base}/assets/lumina/models/furniture/`;
+        const assets = data.assets.map((a) => ({
+          ...a,
+          localPath: a.localPath.startsWith('/assets/') ? `${base}${a.localPath}` : a.localPath,
+        }));
         if (
           !['sofa', 'armchair', 'coffee-table'].every((role) =>
-            data.assets.some(
-              (a) => a.role === role && a.localPath.startsWith(`${import.meta.env.BASE_URL}assets/lumina/models/furniture/`),
-            ),
+            assets.some((a) => a.role === role && a.localPath.startsWith(prefix)),
           )
         ) {
           throw Error('The furniture manifest is incomplete.');
         }
-        return data;
+        return { ...data, assets };
       });
     return this.catalog;
   }
