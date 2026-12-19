@@ -1,0 +1,18 @@
+Checked 13 room cameras
+Variant and room type-a-floors-4-12
+Checked 15 room cameras
+Variant and room type-b-floors-1-12
+Checked 9 room cameras
+Variant and room type-c-first-v1
+Checked 8 room cameras
+Variant and room type-c-first-v2
+Checked 9 room cameras
+Variant and room type-c-typical-2-11
+Checked 12 room cameras
+Variant and room type-c-typical-2-3
+2D explorer, interactive room and comparison passed
+Opened Arrival lobby
+Opened Gym & recreation
+Opened Indoor recreation
+Opened Open recreation
+PASS ['variants', 'amenities']

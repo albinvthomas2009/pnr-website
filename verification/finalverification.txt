@@ -1,0 +1,45 @@
+All 11 files agree with the supplied ZIP.
+  Review door [206, 227, 225, 227] 3.86
+  Review gap [176, 60, 176, 77] 3.97
+  Review gap [227, 59, 245, 59] 4.08
+  Review door [247, 399, 264, 399] 3.86
+  Review door [263, 528, 279, 528] 6.69
+12                       34 spaces   165 segments   96.0% samples within 3.7 sheet units of CAD strokes
+basement                 10 spaces    40 segments   99.4% samples within 3.7 sheet units of CAD strokes
+ground                   16 spaces    64 segments   99.3% samples within 3.7 sheet units of CAD strokes
+  Review gap [105, 233, 130, 233] 5.1
+  Review gap [187, 68, 187, 85] 3.81
+  Review gap [236, 67, 253, 67] 3.72
+  Review door [226, 324, 244, 324] 3.8
+  Review door [256, 402, 273, 402] 3.74
+  Review door [272, 529, 288, 529] 6.72
+01                       46 spaces   205 segments   95.6% samples within 3.7 sheet units of CAD strokes
+type-c-first-v1           9 spaces    38 segments   96.5% samples within 3.7 sheet units of CAD strokes
+type-c-first-v2           8 spaces    35 segments   96.2% samples within 3.7 sheet units of CAD strokes
+  Review door [241, 36, 262, 36] 4.48
+  Review door [276, 126, 295, 126] 4.03
+  Review door [327, 240, 327, 259] 3.98
+  Review door [294, 274, 315, 274] 6.54
+type-b-floors-1-12       15 spaces    69 segments   96.3% samples within 3.7 sheet units of CAD strokes
+  Review door [347, 190, 365, 190] 4.04
+type-c-typical-2-11       9 spaces    48 segments   96.1% samples within 3.7 sheet units of CAD strokes
+  Review gap [281, 103, 305, 103] 4.37
+  Review door [345, 190, 364, 190] 3.73
+  Review door [368, 190, 386, 190] 4.16
+type-c-typical-2-3       12 spaces    54 segments   95.1% samples within 3.7 sheet units of CAD strokes
+  Review gap [235, 295, 264, 295] 6.23
+  Review door [363, 295, 384, 295] 4.0
+  Review door [293, 144, 311, 144] 3.71
+  Review door [286, 219, 304, 219] 4.22
+  Review gap [329, 106, 329, 125] 4.5
+  Review door [385, 151, 385, 169] 4.15
+  Review door [385, 208, 385, 227] 3.81
+  Review gap [386, 105, 405, 105] 4.22
+a-early                  16 spaces    76 segments   93.6% samples within 3.7 sheet units of CAD strokes
+  Review door [354, 310, 375, 310] 4.48
+  Review door [277, 234, 296, 234] 4.0
+  Review gap [320, 121, 320, 140] 4.52
+  Review gap [378, 120, 398, 120] 4.83
+type-a-floors-4-12       13 spaces    74 segments   95.0% samples within 3.7 sheet units of CAD strokes
+terrace                   9 spaces    52 segments   99.1% samples within 3.7 sheet units of CAD strokes
+Registration measures proximity only. Original drawings govern construction details.

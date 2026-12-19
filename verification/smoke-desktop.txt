@@ -1,0 +1,23 @@
+Film, PDF links, navigation anchors and hero selection passed
+Animated tower selection passed Floor 07
+Basement loaded
+Ground Floor loaded
+Floor 01 loaded
+Floor 02 loaded
+Floor 03 loaded
+Floor 04 loaded
+Floor 05 loaded
+Floor 06 loaded
+Floor 07 loaded
+Floor 08 loaded
+Floor 09 loaded
+Floor 10 loaded
+Floor 11 loaded
+Floor 12 loaded
+Terrace Level loaded
+Orbit, lighting, room look, reset and planner passed
+Local viewing request checked
+Phone navigation, touch and viewport checks passed
+Missing GLB and retry passed
+WebGL disabled fallback passed
+PASS ['desktop', 'rooms', 'mobile', 'recovery', 'disabled']

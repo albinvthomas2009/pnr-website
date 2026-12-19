@@ -1,0 +1,24 @@
+PNR Homes · The Lumina
+
+This archive contains the source and tested production build of the PNR Homes site.
+Git branch feat/lumina-residence
+Commit 64dbc4aab6f31b7112988f59375360469fdba214
+
+To view the compiled site locally, open a terminal in this extracted folder and run
+
+python -m http.server 4174 --bind 127.0.0.1 --directory website/dist
+
+Open http://127.0.0.1:4174/ in a WebGL 2 browser. The models and PDF links require an HTTP server.
+On Windows, the Python launcher may be called py. On Linux or macOS, it may be python3.
+
+For development, read website/README.md.
+For the video audit, drawings, source conflicts, model assumptions and validation, see website/docs/residence.md.
+The verification folder contains the results of the local checks.
+The production files under website/dist can be served at the root of a static host.
+
+To restore the full Git history from the separate bundle, run
+
+git clone PNR-Lumina.bundle website-history
+
+The clone opens on feat/lumina-residence. Its origin will point to the local bundle.
+The public GitHub repository and production site have not been changed.

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "THE LUMINA — Type A(1)",
+  "milestone": "living-room-glb-furniture",
+  "roomScope": ["room-01-living"],
+  "optimizationTarget": "Intel HD 520-class integrated graphics (512px embedded JPEG PBR maps, < 16,000 total triangles)",
+  "totalFileSizeBytes": 832424,
+  "totalTriangleCount": 15688,
+  "assets": [
+    {
+      "id": "sofa_02",
+      "name": "Sofa 02",
+      "roomId": "room-01-living",
+      "role": "sofa",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/sofa_02",
+      "apiUrl": "https://api.polyhaven.com/info/sofa_02",
+      "author": "Kirill Sannikov",
+      "licence": "CC0 1.0 Universal",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "localPath": "/assets/lumina/models/furniture/sofa_02.glb",
+      "fileSizeBytes": 183580,
+      "triangleCount": 2728,
+      "vertexCount": 1828,
+      "meshCount": 2,
+      "textureResolution": "512x512 JPEG (downscaled from Poly Haven 1k glTF)",
+      "nativeDimensionsM": {
+        "width": 1.8072,
+        "height": 0.7095,
+        "depth": 0.8178
+      },
+      "placement": {
+        "targetName": "living_sofa_glb",
+        "replacesPrimitiveNames": [
+          "living_sofa_base",
+          "living_sofa_seat_main",
+          "living_sofa_chaise",
+          "living_sofa_backrest",
+          "living_sofa_arm_s",
+          "living_sofa_pillow_1",
+          "living_sofa_pillow_2",
+          "living_sofa_pillow_3"
+        ],
+        "planPosCm": { "x": 756, "y": 885 },
+        "uniformScale": 1.0,
+        "rotationYRad": -1.5707963267948966,
+        "floorOffsetM": 0
+      }
+    },
+    {
+      "id": "modern_arm_chair_01",
+      "name": "Modern Arm Chair 01",
+      "roomId": "room-01-living",
+      "role": "armchair",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/modern_arm_chair_01",
+      "apiUrl": "https://api.polyhaven.com/info/modern_arm_chair_01",
+      "author": "Vibrant Nordic",
+      "licence": "CC0 1.0 Universal",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "localPath": "/assets/lumina/models/furniture/modern_arm_chair_01.glb",
+      "fileSizeBytes": 419244,
+      "triangleCount": 8916,
+      "vertexCount": 5851,
+      "meshCount": 2,
+      "textureResolution": "512x512 JPEG (downscaled from Poly Haven 1k glTF)",
+      "nativeDimensionsM": {
+        "width": 0.8203,
+        "height": 1.0229,
+        "depth": 0.9866
+      },
+      "placement": {
+        "targetName": "living_armchair_glb",
+        "replacesPrimitiveNames": ["living_armchair"],
+        "planPosCm": { "x": 582, "y": 1018 },
+        "uniformScale": 0.85,
+        "rotationYRad": 2.5761059759436304,
+        "floorOffsetM": 0.012
+      }
+    },
+    {
+      "id": "coffee_table_round_01",
+      "name": "Coffee Table Round 01",
+      "roomId": "room-01-living",
+      "role": "coffee-table",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/coffee_table_round_01",
+      "apiUrl": "https://api.polyhaven.com/info/coffee_table_round_01",
+      "author": "Ulan Cabanilla",
+      "licence": "CC0 1.0 Universal",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "localPath": "/assets/lumina/models/furniture/coffee_table_round_01.glb",
+      "fileSizeBytes": 229600,
+      "triangleCount": 4044,
+      "vertexCount": 3339,
+      "meshCount": 1,
+      "textureResolution": "512x512 JPEG (downscaled from Poly Haven 1k glTF)",
+      "nativeDimensionsM": {
+        "width": 1.3013,
+        "height": 0.491,
+        "depth": 1.3013
+      },
+      "placement": {
+        "targetName": "living_coffee_table_glb",
+        "replacesPrimitiveNames": [
+          "living_coffee_table_base",
+          "living_coffee_table_top"
+        ],
+        "planPosCm": { "x": 615, "y": 902 },
+        "uniformScale": 0.72,
+        "rotationYRad": 0,
+        "floorOffsetM": 0.012
+      }
+    }
+  ]
+}
