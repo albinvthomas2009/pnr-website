@@ -11,7 +11,7 @@ import {
 } from './furnitureManifest';
 
 const CM_TO_M = 0.01;
-const LOCAL_ASSET_PREFIX = '/assets/lumina/models/furniture/';
+const LOCAL_ASSET_PREFIX = `${import.meta.env.BASE_URL}assets/lumina/models/furniture/`;
 
 export interface LoadLivingRoomFurnitureOptions {
   castShadows?: boolean;

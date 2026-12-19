@@ -78,7 +78,7 @@ function createScene(
   sun.shadow.normalBias = 0.021;
   scene.add(hemi, sun, fill, lamp);
   const sky = new T.TextureLoader().load(
-    '/assets/lumina/tour/horizon.webp',
+    `${import.meta.env.BASE_URL}assets/lumina/tour/horizon.webp`,
     () => {
       if (!dead) invalidate();
       else sky.dispose();

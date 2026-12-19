@@ -1,6 +1,6 @@
 import type { BuildingLevelId } from './luminaBuildingFloors';
 
-export const BUILDING_CONCEPT_IMAGE_PATH = '/assets/lumina/exterior/lumina_3d_building_concept.png';
+export const BUILDING_CONCEPT_IMAGE_PATH = `${import.meta.env.BASE_URL}assets/lumina/exterior/lumina_3d_building_concept.png`;
 export const BUILDING_CONCEPT_IMAGE_WIDTH_PX = 1672;
 export const BUILDING_CONCEPT_IMAGE_HEIGHT_PX = 941;
 export const BUILDING_CONCEPT_ASPECT =

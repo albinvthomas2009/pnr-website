@@ -49,7 +49,7 @@ function createBuildingFloors(): BuildingFloorSpec[] {
     configurationsSummary: 'Sub-surface Parking & Utilities',
     keySpacesSummary: '18 Four-Wheeler, 26 Two-Wheeler, 50,217 Ltr Water Tank & Fire Pump',
     hasLuminaA1Cutaway: false,
-    planPdfUrl: '/assets/lumina/plans/basement_floor.pdf',
+    planPdfUrl: `${import.meta.env.BASE_URL}assets/lumina/plans/basement_floor.pdf`,
     centerY: BASEMENT_HEIGHT_M / 2,
     heightM: BASEMENT_HEIGHT_M,
     labelAnchorWorld: [6.8, BASEMENT_HEIGHT_M * 0.65, 6.2],
@@ -64,7 +64,7 @@ function createBuildingFloors(): BuildingFloorSpec[] {
     configurationsSummary: 'Arrival Lobby, Recreation & Parking',
     keySpacesSummary: '34.66 sq.m Recreation, 16 Four-Wheeler, 7 Two-Wheeler & EV Charger Bay',
     hasLuminaA1Cutaway: false,
-    planPdfUrl: '/assets/lumina/plans/ground_floor.pdf',
+    planPdfUrl: `${import.meta.env.BASE_URL}assets/lumina/plans/ground_floor.pdf`,
     centerY: groundBottom + GROUND_HEIGHT_M / 2,
     heightM: GROUND_HEIGHT_M,
     labelAnchorWorld: [6.8, groundBottom + GROUND_HEIGHT_M * 0.55, 6.2],
@@ -85,21 +85,21 @@ function createBuildingFloors(): BuildingFloorSpec[] {
       code: '01',
       config: 'Gymnasium · Type B (3 BHK) · Type C (First Floor V1 & V2)',
       spaces: '25.18 sq.m Gym & Recreation + Documented Type B & Type C Plans',
-      pdf: '/assets/lumina/plans/first_floor_recreation.pdf',
+      pdf: `${import.meta.env.BASE_URL}assets/lumina/plans/first_floor_recreation.pdf`,
     },
     {
       id: '02',
       code: '02',
       config: 'Type B (3 BHK) · Type C (Floors 2–11 & 2–3)',
       spaces: 'Documented Type B (1,925 sq.ft) & Type C (1,009 / 1,343 sq.ft) Layouts',
-      pdf: '/assets/lumina/plans/type_c_typical_2_to_3.pdf',
+      pdf: `${import.meta.env.BASE_URL}assets/lumina/plans/type_c_typical_2_to_3.pdf`,
     },
     {
       id: '03',
       code: '03',
       config: 'Type B (3 BHK) · Type C (Floors 2–11 & 2–3)',
       spaces: 'Documented Type B (1,925 sq.ft) & Type C (1,009 / 1,343 sq.ft) Layouts',
-      pdf: '/assets/lumina/plans/type_c_typical_2_to_3.pdf',
+      pdf: `${import.meta.env.BASE_URL}assets/lumina/plans/type_c_typical_2_to_3.pdf`,
     },
   ];
 
@@ -117,8 +117,8 @@ function createBuildingFloors(): BuildingFloorSpec[] {
         ? 'THE LUMINA — A(1) 3D Interior + 78 sq.m Indoor Recreation Hall'
         : '1,141 sq.ft Carpet · 1,610 sq.ft Super Built-Up · 3D Cutaway Ready',
       pdf: isTop
-        ? '/assets/lumina/plans/twelfth_floor_recreation.pdf'
-        : '/assets/lumina/plans/type_a_floors_4_to_12.pdf',
+        ? `${import.meta.env.BASE_URL}assets/lumina/plans/twelfth_floor_recreation.pdf`
+        : `${import.meta.env.BASE_URL}assets/lumina/plans/type_a_floors_4_to_12.pdf`,
     });
   }
 
@@ -148,7 +148,7 @@ function createBuildingFloors(): BuildingFloorSpec[] {
     configurationsSummary: 'Open Terrace Recreation & Solar Deck',
     keySpacesSummary: '78 sq.m Open Recreation, 25,000 Ltrs Solar Water Heater & Bio Bins',
     hasLuminaA1Cutaway: false,
-    planPdfUrl: '/assets/lumina/plans/terrace_floor.pdf',
+    planPdfUrl: `${import.meta.env.BASE_URL}assets/lumina/plans/terrace_floor.pdf`,
     centerY: terraceBottomY + 1.2,
     heightM: 2.4,
     labelAnchorWorld: [6.8, terraceBottomY + 1.1, 6.2],

@@ -82,7 +82,7 @@ function lowA(first: boolean) {
   const p = new Sheet(
     first ? 'a-level-1' : 'a-early',
     'Type A · 3 BHK',
-    first ? byLevel('01').planPdfUrl : '/assets/aistudio/THE_LUMINA_-A__1__63879f8e.pdf',
+    first ? byLevel('01').planPdfUrl : `${import.meta.env.BASE_URL}assets/aistudio/THE_LUMINA_-A__1__63879f8e.pdf`,
     22.04,
     first
       ? 'First-floor drawing · Bedroom 3 reads 400 × 330 cm.'

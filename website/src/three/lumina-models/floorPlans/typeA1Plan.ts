@@ -301,7 +301,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/01_living_room.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/01_living_room.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -333,7 +333,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/02_dining_room.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/02_dining_room.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -365,7 +365,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/03_bedroom_1.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/03_bedroom_1.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -398,7 +398,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/04_bedroom_2.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/04_bedroom_2.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -430,7 +430,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/05_bedroom_3.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/05_bedroom_3.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -462,7 +462,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/06_kitchen.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/06_kitchen.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -494,7 +494,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/07_working_area.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/07_working_area.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -526,7 +526,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/08_toilet_1.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/08_toilet_1.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -558,7 +558,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/09_toilet_2.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/09_toilet_2.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -590,7 +590,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/10_toilet_3.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/10_toilet_3.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -623,7 +623,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/11_dressing_room_1.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/11_dressing_room_1.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -655,7 +655,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/12_dressing_room_2.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/12_dressing_room_2.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -688,7 +688,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/13_balcony_1.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/13_balcony_1.jpg`,
     status: 'verified-from-drawing',
   },
 
@@ -721,7 +721,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/14_balcony_2.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/14_balcony_2.jpg`,
     status: 'provisional-requires-verification',
   },
 
@@ -754,7 +754,7 @@ export const TYPE_A1_ROOMS: RoomSpaceSpec[] = [
     clearHeightCm: CLEAR_CEILING_HEIGHT.VALUE_CM,
     clearHeightStatus: CLEAR_CEILING_HEIGHT.STATUS,
     clearHeightNotes: CLEAR_CEILING_HEIGHT.NOTES,
-    imageUrl: '/assets/lumina/rooms/a1/15_balcony_3.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}assets/lumina/rooms/a1/15_balcony_3.jpg`,
     status: 'provisional-requires-verification',
   },
 ];
@@ -1649,8 +1649,8 @@ export const TYPE_A1_PLAN: TypeA1FloorPlanData = {
     variantCode: 'A1-TYPICAL',
     bhk: '3 BHK',
     floorRange: 'Floors 04 to 12',
-    architecturalDrawingPdf: '/assets/lumina/plans/type_a_floors_4_to_12.pdf',
-    architecturalDrawingPng: '/assets/lumina/plans/renders/type_a_floors_4_to_12.png',
+    architecturalDrawingPdf: `${import.meta.env.BASE_URL}assets/lumina/plans/type_a_floors_4_to_12.pdf`,
+    architecturalDrawingPng: `${import.meta.env.BASE_URL}assets/lumina/plans/renders/type_a_floors_4_to_12.png`,
     unitOfMeasure: 'centimetres',
     cadScaleNote:
       'Proportional coordinate grid scaled at ~1.48 cm/px from CAD render (2105×1488 px). Global envelope is not printed on PDF.',

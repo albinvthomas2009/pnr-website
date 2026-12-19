@@ -12,7 +12,7 @@ export class Library {
   private disposed = false;
   private catalog?: Promise<FurnitureAssetManifest>;
   private manifest() {
-    this.catalog ??= fetch('/assets/lumina/models/furniture/manifest.json')
+    this.catalog ??= fetch(`${import.meta.env.BASE_URL}assets/lumina/models/furniture/manifest.json`)
       .then((response) => {
         if (!response.ok) throw Error('Unable to load the furniture manifest.');
         return response.json() as Promise<FurnitureAssetManifest>;
@@ -21,7 +21,7 @@ export class Library {
         if (
           !['sofa', 'armchair', 'coffee-table'].every((role) =>
             data.assets.some(
-              (a) => a.role === role && a.localPath.startsWith('/assets/lumina/models/furniture/'),
+              (a) => a.role === role && a.localPath.startsWith(`${import.meta.env.BASE_URL}assets/lumina/models/furniture/`),
             ),
           )
         ) {
@@ -54,7 +54,7 @@ export class Library {
     const sets = new Map<string, T.Object3D>();
     const assets = living ? (await this.manifest()).assets : [];
     if (this.disposed) throw Error('Viewer closed');
-    const bundle = this.load('/assets/lumina/models/tour.glb');
+    const bundle = this.load(`${import.meta.env.BASE_URL}assets/lumina/models/tour.glb`);
     const [collection, ...lounge] = await Promise.all([bundle, ...assets.map((a) => this.load(a.localPath))]);
     for (const id of ['bed', 'chair', 'table', 'plant', 'wc', 'basin', 'washer', 'bike', 'car']) {
       const item = collection.getObjectByName(id);

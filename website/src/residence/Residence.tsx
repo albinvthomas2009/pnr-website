@@ -27,7 +27,7 @@ export function visitSpace(level: Level, id: string, variant?: string): Visit {
   return { level, plan, room: plan.spaces.find((s) => s.id === id) };
 }
 export function art(i: number) {
-  return '/assets/lumina/tour/facility-' + i + '.webp';
+  return `${import.meta.env.BASE_URL}assets/lumina/tour/facility-` + i + '.webp';
 }
 function preview(pin: Pin, plan?: Drawing) {
   const facility = facilities.findIndex((f) => f.id === pin.id && f.level === plan?.id);
