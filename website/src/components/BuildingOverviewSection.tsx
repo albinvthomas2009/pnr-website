@@ -19,7 +19,7 @@ export function BuildingOverviewSection({ onEnterResidence }: { onEnterResidence
             </p>
 
             <button type="button" className="building-return" onClick={onEnterResidence}>
-              <img src=`${import.meta.env.BASE_URL}assets/lumina/tour/twilight.webp` alt="" loading="lazy" />
+              <img src={`${import.meta.env.BASE_URL}assets/lumina/tour/twilight.webp`} alt="" loading="lazy" />
               <span>Explore the tower in 3D</span>
             </button>
           </div>

@@ -31,7 +31,7 @@ export function HeroSection({
       <div className="hero-media">
         <img
           className="hero-exterior"
-          src=`${import.meta.env.BASE_URL}assets/lumina/tour/twilight.webp`
+          src={`${import.meta.env.BASE_URL}assets/lumina/tour/twilight.webp`}
           fetchPriority="high"
           alt="Twilight concept of The Lumina by PNR Homes"
         />
