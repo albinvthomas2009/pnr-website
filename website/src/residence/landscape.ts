@@ -5,7 +5,8 @@ const sitePath = `${import.meta.env.BASE_URL}assets/lumina/tour/site/`;
 
 export async function loadSite(renderer: T.WebGLRenderer, small: boolean) {
   const loader = new T.TextureLoader().setPath(sitePath);
-  const compact = small || renderer.capabilities.maxTextureSize < 8192;
+  const limited = renderer.capabilities.maxTextureSize < 8192;
+  const skyName = limited ? 'sky-4k' : small ? 'horizon-8k' : 'horizon-16k';
   const anisotropy = Math.min(small ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
   async function load(file: string, size?: number) {
     const tex = await loader.loadAsync(file + '.webp').catch(() => {
@@ -20,14 +21,17 @@ export async function loadSite(renderer: T.WebGLRenderer, small: boolean) {
     return tex;
   }
   const [sky, trees, turf, road, paving, contact] = await Promise.all([
-    load(compact ? 'sky-4k' : 'sky-8k'),
-    load('trees'),
+    load(skyName),
+    load(limited ? 'trees' : 'trees-hd'),
     load('grass_ground', 9),
     load('clean_asphalt', 4),
     load('pavement_05', 4.5),
     load('contact'),
   ]);
   sky.wrapS = T.RepeatWrapping;
+  // The sky is always at infinity. Avoid mip bleeding across the two panels.
+  sky.generateMipmaps = false;
+  sky.minFilter = T.LinearFilter;
   contact.colorSpace = T.NoColorSpace;
   contact.channel = 1;
   return { sky, trees, turf, road, paving, contact };
@@ -83,9 +87,20 @@ function streets(root: T.Group, y: number, maps: SiteMaps) {
 
 // Sample the original equirectangular sky directly. No second cubemap resample,
 // no projected ground in the photograph, and no translation when orbiting.
-function skyDome(map: T.Texture, haze: T.Color, time: { value: number }, grade: number) {
+function skyDome(map: SiteMaps['sky'], haze: T.Color, time: { value: number }, grade: number) {
+  // Two half panoramas stacked vertically keep 16K horizontal detail within
+  // an 8192px GPU texture limit. The 4K fallback retains its full upper sky.
+  const folded = map.image.height === 3072;
+  const skySpan = (folded ? 1536 / 16384 : map.image.height / map.image.width) * 2 * Math.PI;
   const material = new T.ShaderMaterial({
-    uniforms: { panorama: { value: map }, haze: { value: haze }, time, grade: { value: grade } },
+    uniforms: {
+      panorama: { value: map },
+      haze: { value: haze },
+      time,
+      grade: { value: grade },
+      folded: { value: folded },
+      skySpan: { value: skySpan },
+    },
     side: T.BackSide,
     depthWrite: false,
     vertexShader: `
@@ -97,16 +112,23 @@ function skyDome(map: T.Texture, haze: T.Color, time: { value: number }, grade: 
       }`,
     fragmentShader: `
       uniform sampler2D panorama;
+      uniform bool folded;
+      uniform float skySpan;
       uniform float grade;
       uniform float time;
       uniform vec3 haze;
       varying vec3 ray;
       void main() {
         vec3 d = normalize(ray);
-        // Upper 2176 rows of an 8192 x 4096 panorama, including a horizon margin.
-        float u = atan(d.z, d.x) / 6.2831853 + .96;
+        float u = fract(atan(d.z, d.x) / 6.2831853 + .96);
         float elevation = asin(clamp(d.y, -1., 1.)) + atan((cameraPosition.y - grade) / 340.) + .02;
-        vec3 sky = texture2D(panorama, vec2(u, (.098175 + elevation) / 1.66897)).rgb;
+        float v = (.098175 + elevation) / skySpan;
+        if (folded) {
+          // Each 8190px panel has a one-texel wrap gutter on either side.
+          v = (clamp(v, .5 / 1536., 1. - .5 / 1536.) + 1. - floor(u * 2.)) * .5;
+          u = (1. + fract(u * 2.) * 8190.) / 8192.;
+        }
+        vec3 sky = texture2D(panorama, vec2(u, v)).rgb;
         float dusk = smoothstep(.48, .97, time);
         sky *= mix(vec3(.77, .94, 1.24), vec3(.84, .26, .11), dusk);
         sky *= 1. - .87 * smoothstep(.86, 1., time);
@@ -253,8 +275,8 @@ function landscapeTrees(root: T.Group, y: number, maps: SiteMaps, haze: T.Color,
       varying float visibility;
       void main() {
         vec2 uv = (clamp(tex, .003, .997) + vec2(floor(style.z), 2. - style.x)) / 3.;
-        vec4 a = texture2D(atlas, uv);
-        vec4 b = texture2D(atlas, uv + vec2(1./3., 0.));
+        vec4 a = texture2D(atlas, uv, -.35);
+        vec4 b = texture2D(atlas, uv + vec2(1./3., 0.), -.35);
         float k = smoothstep(.1, .9, fract(style.z));
         float coverage = mix(a.a, b.a, k);
         if (coverage * visibility < .32) discard;

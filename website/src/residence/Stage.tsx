@@ -51,7 +51,6 @@ function createScene(
     alpha: true,
     powerPreference: small ? 'low-power' : 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.33 : 1.75));
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = !small;
   renderer.shadowMap.type = T.PCFShadowMap;
@@ -259,13 +258,24 @@ function createScene(
     camera.updateProjectionMatrix();
     invalidate();
   }
+  function sizeCanvas() {
+    // Keep the existing plan and room resolution. Bound the extra work on
+    // high-density displays by accounting for the canvas area.
+    const original = small ? 1.33 : 1.75;
+    const budget = small ? 1_800_000 : 5_000_000;
+    const cap =
+      tower && renderer.capabilities.maxTextureSize >= 8192
+        ? Math.max(original, Math.min(2.25, Math.sqrt(budget / (w * h))))
+        : original;
+    renderer.setDrawingBufferSize(w, h, Math.min(devicePixelRatio, cap));
+  }
   function resize() {
     const nw = Math.max(1, host.clientWidth),
       nh = Math.max(1, host.clientHeight);
     if (w === nw && h === nh) return;
     w = nw;
     h = nh;
-    renderer.setSize(w, h, false);
+    sizeCanvas();
     reset();
   }
   function update() {
@@ -285,6 +295,7 @@ function createScene(
       return;
     }
     status('loading');
+    const wasTower = !!tower;
     const old = tower?.model ?? cut?.model;
     try {
       if (next) {
@@ -312,6 +323,7 @@ function createScene(
       scene.add((cut?.model ?? tower?.model)!);
       plan = next;
       room = inside;
+      if (wasTower !== !!tower) sizeCanvas();
       orbit.enabled = !room;
       scene.background = room && !skyFailed ? sky : null;
       scene.fog = tower?.fog ?? null;
