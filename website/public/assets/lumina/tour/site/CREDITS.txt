@@ -7,8 +7,9 @@ project facilities. The original building and its storey coordinates are unchang
 Source assets from Poly Haven
 https://polyhaven.com/license
 
-Sky at 8192 × 2176 and 4096 × 1088
-Upper hemisphere and horizon margin from an 8192 × 4096 photograph
+Sky from the 16384 × 8192 radiance panorama, tone mapped to the existing sunset
+Desktop uses two 8190 × 1536 panels with wrapped edges, stacked in an 8192 × 3072 texture.
+Mobile uses the same horizon at 8192 × 768. Older GPUs use the 4096 × 1088 sky.
 https://polyhaven.com/a/belfast_sunset_puresky
 Dimitrios Savva, Jarod Guest and Greg Zaal
 
@@ -17,7 +18,7 @@ https://polyhaven.com/a/clean_asphalt · Dimitrios Savva
 https://polyhaven.com/a/grass_ground · Charlotte Baglioni
 https://polyhaven.com/a/pavement_05 · Jan Burghardt
 
-Tree atlas
+Tree atlas at 3072 × 3072 with a 1536 × 1536 fallback
 Blender Cycles renders of the original models at 6°, 39° and 76° elevation
 https://polyhaven.com/a/island_tree_01 · Rob Tuytel and Rico Cilliers
 https://polyhaven.com/a/jacaranda_tree · Rico Cilliers and Rob Tuytel
