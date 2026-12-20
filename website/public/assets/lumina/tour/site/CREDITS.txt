@@ -1,0 +1,30 @@
+The Lumina · Tower environment
+
+The optional surrounding streets, terrain and trees illustrate the setting of the
+existing exterior concept. They do not describe a surveyed site or additional
+project facilities. The original building and its storey coordinates are unchanged.
+
+Source assets from Poly Haven
+https://polyhaven.com/license
+
+Sky at 8192 × 2176 and 4096 × 1088
+Upper hemisphere and horizon margin from an 8192 × 4096 photograph
+https://polyhaven.com/a/belfast_sunset_puresky
+Dimitrios Savva, Jarod Guest and Greg Zaal
+
+Ground materials
+https://polyhaven.com/a/clean_asphalt · Dimitrios Savva
+https://polyhaven.com/a/grass_ground · Charlotte Baglioni
+https://polyhaven.com/a/pavement_05 · Jan Burghardt
+
+Tree atlas
+Blender Cycles renders of the original models at 6°, 39° and 76° elevation
+https://polyhaven.com/a/island_tree_01 · Rob Tuytel and Rico Cilliers
+https://polyhaven.com/a/jacaranda_tree · Rico Cilliers and Rob Tuytel
+https://polyhaven.com/a/tree_small_02 · Rico Cilliers
+
+Contact shading
+contact.webp stores linear ambient occlusion for the 48 × 48 scene units
+centred on the tower. Rays were traced in Blender Cycles against the lower
+tower, gate, palms and planters, using 11 and 1.35 unit occlusion distances.
+Rebake if moving those meshes, the paving or the podium.
