@@ -5,6 +5,7 @@ import { Plus, Minus, RotateCcw, RotateCw, Compass } from 'lucide-react';
 import { evaluateDayNightLighting } from '../data/lumina3DArchitecture';
 import { Library, release, createDollhouseMaterialPalette, type Palette } from './assets';
 import { buildTower } from './tower';
+import { loadSite } from './landscape';
 import { buildCutaway, localEye } from './cutaway';
 import { byLevel, centre, type Drawing, type Level, type Space, type Rect } from './plan';
 
@@ -77,24 +78,28 @@ function createScene(
   sun.shadow.bias = -0.00028;
   sun.shadow.normalBias = 0.021;
   scene.add(hemi, sun, fill, lamp);
-  const sky = new T.TextureLoader().load(
-    `${import.meta.env.BASE_URL}assets/lumina/tour/horizon.webp`,
-    () => {
-      if (!dead) invalidate();
-      else sky.dispose();
-    },
-    undefined,
-    () => {
-      if (!dead) {
-        skyFailed = true;
-        scene.background = null;
-        invalidate();
-        status('The environment texture failed to load.');
-      }
-    },
-  );
-  sky.colorSpace = T.SRGBColorSpace;
-  sky.mapping = T.EquirectangularReflectionMapping;
+  const sky = read().room
+    ? new T.TextureLoader().load(
+        `${import.meta.env.BASE_URL}assets/lumina/tour/horizon.webp`,
+        () => {
+          if (!dead) invalidate();
+          else sky?.dispose();
+        },
+        undefined,
+        () => {
+          if (!dead) {
+            skyFailed = true;
+            scene.background = null;
+            invalidate();
+            status('The environment texture failed to load.');
+          }
+        },
+      )
+    : null;
+  if (sky) {
+    sky.colorSpace = T.SRGBColorSpace;
+    sky.mapping = T.EquirectangularReflectionMapping;
+  }
   let skyFailed = false;
   let tower: ReturnType<typeof buildTower> | undefined, cut: ReturnType<typeof buildCutaway> | undefined;
   let plan: Drawing | undefined, room: Space | undefined, palette: Palette | undefined;
@@ -184,6 +189,11 @@ function createScene(
     sun.color.set('#fff5da').lerp(new T.Color('#ffb269'), t);
     sun.intensity = room ? 0.82 : 2.47 - 1.21 * t;
     sun.position.set((0.49 - t) * 46, 33 - 17 * t, 16);
+    if (tower) {
+      // The sunset is behind the left elevation. Preserve warm bounce on the street side.
+      sun.position.set((0.49 - t) * 49, 33 - 19 * t, -20).multiplyScalar(2.8);
+      fill.position.set(3, 5, 10);
+    } else fill.position.set(-4, 4, -9);
     renderer.toneMappingExposure = room ? 1.08 : 1.04;
     lamp.intensity = room ? 5 + t * 7 : 0;
     tower?.light(t);
@@ -224,7 +234,8 @@ function createScene(
         orbit.minDistance = fit * 0.19;
         orbit.maxDistance = fit * 1.82;
       } else {
-        fit = Math.max(61, 36 / ratio) / k;
+        // Leave room for the entrance and kerb above the fixed time control.
+        fit = Math.max(65.5, 39 / ratio) / k;
         target.set(0.429, 0.232, 1).normalize().multiplyScalar(fit);
         orbit.minPolarAngle = 0.24;
         orbit.maxPolarAngle = 1.57;
@@ -286,7 +297,12 @@ function createScene(
         cut = model;
         tower = undefined;
       } else {
-        tower = buildTower();
+        const maps = await loadSite(renderer, small);
+        if (ticket !== sequence) {
+          Object.values(maps).forEach((map) => map.dispose());
+          return;
+        }
+        tower = buildTower(maps);
         cut = undefined;
       }
       if (old) {
@@ -297,15 +313,22 @@ function createScene(
       plan = next;
       room = inside;
       orbit.enabled = !room;
-      scene.background = (room || !plan) && !skyFailed ? sky : null;
-      const half = tower ? 34 : Math.max(cut!.width, cut!.depth) * 0.78;
+      scene.background = room && !skyFailed ? sky : null;
+      scene.fog = tower?.fog ?? null;
+      // Close-up room clipping distances would cause z-fighting along the road.
+      camera.near = tower ? 0.5 : 0.035;
+      camera.far = tower ? 640 : 420;
+      renderer.shadowMap.enabled = sun.castShadow = !!tower || !small;
+      const resolution = small ? 512 : 1024;
+      sun.shadow.mapSize.set(resolution, resolution);
+      const half = tower ? 54 : Math.max(cut!.width, cut!.depth) * 0.78;
       Object.assign(sun.shadow.camera, {
         left: -half,
         right: half,
         top: half,
         bottom: -half,
         near: 0.1,
-        far: 112,
+        far: tower ? 210 : 112,
       });
       sun.shadow.camera.updateProjectionMatrix();
       lastTime = -1;
@@ -479,7 +502,7 @@ function createScene(
       release(scene);
       palette?.allTextures.forEach((t) => t.dispose());
       palette?.allMaterials.forEach((m) => m.dispose());
-      sky.dispose();
+      sky?.dispose();
       sun.shadow.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

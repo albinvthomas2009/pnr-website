@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mat, block, batch, solid } from './assets';
 import { levels, type Level } from './plan';
+import { buildLandscape, type SiteMaps } from './landscape';
 
 function sign() {
   const c = document.createElement('canvas');
@@ -96,7 +97,7 @@ function drapery() {
 
 // Exterior massing follows the project visualisations. Structural heights use
 // the site's existing display scale only. No unit subdivision is implied.
-export function buildTower() {
+export function buildTower(maps: SiteMaps) {
   const root = new T.Group(),
     targets: T.Mesh[] = [],
     storeys = new Map<Level, T.Group>();
@@ -141,10 +142,8 @@ export function buildTower() {
     for (let i = 0; i < 3; i++)
       palm(plaza, k * 11.11, y0 + 0.3, -7.4 + 6.25 * i, 0.88 + i * 0.157, bark, leaves);
   }
-  // Road edge, second entrance and illuminated name panel from the exterior film.
-  block(plaza, stone, 0, y0 - 0.025, 11.91, 27.8, 0.127, 1.15);
-  block(plaza, frame, 0, y0 - 0.175, 13.75, 27.8, 0.175, 2.68);
-  for (let i = -3; i <= 3; i++) block(plaza, limestone, i * 4.1, y0 - 0.071, 14.58, 2.52, 0.022, 0.086);
+  // The basement, entrance and landscape share the original podium datum.
+  const site = buildLandscape(root, y0, maps);
   for (const k of [-1, 1]) block(plaza, ivory, 7.2 + k * 2.51, y0 + 1.67, 11.23, 0.26, 3.35, 0.44);
   block(plaza, ivory, 7.2, y0 + 3.28, 11.23, 5.28, 0.255, 0.44);
   for (let i = 0; i < 13; i++) block(plaza, bark, 7.2, y0 + 0.224 + i * 0.132, 11.23, 4.76, 0.115, 0.083);
@@ -165,8 +164,6 @@ export function buildTower() {
   map.colorSpace = T.SRGBColorSpace;
   block(plaza, new T.MeshBasicMaterial({ map }), -5.08, y0 + 0.979, 10.66, 4.489, 1.24, 0.269);
   block(plaza, lit, -5.08, y0 + 0.335, 10.66, 4.5, 0.032, 0.33);
-  block(plaza, plinth, 0, y0 - 0.15, 0, 28, 0.3, 25);
-  block(plaza, stone, 0, y0 + 0.03, 0, 24, 0.15, 22);
   for (const k of [-1, 1]) {
     for (let i = 0; i < 10; i++) {
       const z = -9 + i * 1.98;
@@ -306,6 +303,7 @@ export function buildTower() {
     targets,
     storeys,
     height,
+    fog: site.fog,
     select(id?: Level) {
       const level = levels.find((l) => l.id === id);
       focus.visible = !!level;
@@ -315,6 +313,7 @@ export function buildTower() {
       }
     },
     light(t: number) {
+      site.light(t);
       windows.forEach((m) => {
         m.emissiveIntensity = 0.12 + t * 0.99;
       });
