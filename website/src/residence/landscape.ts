@@ -1,5 +1,7 @@
 import * as T from 'three';
 import { batch, block } from './assets';
+import { avenue, crossStreet, blockX, blockZ, buildCity } from './city';
+import { buildTraffic } from './traffic';
 
 const sitePath = `${import.meta.env.BASE_URL}assets/lumina/tour/site/`;
 
@@ -20,10 +22,9 @@ export async function loadSite(renderer: T.WebGLRenderer, small: boolean) {
     }
     return tex;
   }
-  const [sky, trees, turf, road, paving, contact] = await Promise.all([
+  const [sky, trees, road, paving, contact] = await Promise.all([
     load(skyName),
     load(limited ? 'trees' : 'trees-hd'),
-    load('grass_ground', 9),
     load('clean_asphalt', 4),
     load('pavement_05', 4.5),
     load('contact'),
@@ -34,7 +35,7 @@ export async function loadSite(renderer: T.WebGLRenderer, small: boolean) {
   sky.minFilter = T.LinearFilter;
   contact.colorSpace = T.NoColorSpace;
   contact.channel = 1;
-  return { sky, trees, turf, road, paving, contact };
+  return { sky, trees, road, paving, contact };
 }
 
 export type SiteMaps = Awaited<ReturnType<typeof loadSite>>;
@@ -53,24 +54,33 @@ function streets(root: T.Group, y: number, maps: SiteMaps) {
   block(group, pavers, 0, y + 0.03, 0, 24, 0.15, 22);
   block(group, pavers, 0, y - 0.025, 11.91, 27.8, 0.127, 1.15);
   const roadY = y - 0.0875;
-  block(group, asphalt, 0, roadY - 0.09, 16.1, 800, 0.18, 7.2);
-  block(group, asphalt, -17.6, roadY - 0.09, -193.75, 7.2, 0.18, 412.5);
-  function walk(x: number, z: number, w: number, d: number) {
-    block(group, pavers, x, y - 0.07, z, w, 0.18, d);
-  }
-  walk(0, 20.6, 800, 1.8);
-  walk(207, 11.6, 386, 1.8);
-  walk(-211.5, 11.6, 377, 1.8);
-  walk(-13.1, -206.25, 1.8, 387.5);
-  walk(-22.1, -193.75, 1.8, 412.5);
-  block(group, kerb, 0, y - 0.04, 19.8, 800, 0.15, 0.2);
-  block(group, kerb, -21.3, y - 0.04, -193.75, 0.2, 0.15, 412.5);
-  for (let i = -75; i <= 75; i++) {
-    if (i !== -5 && i !== -4) block(group, paint, i * 4.1, roadY + 0.006, 16.1, 2.52, 0.012, 0.086);
-    if (i < 2) block(group, paint, -17.6, roadY + 0.006, i * 4.1, 0.086, 0.012, 2.52);
-  }
-  for (let i = 0; i < 9; i++) block(group, paint, -20.6 + 0.75 * i, roadY + 0.006, 10.8, 0.35, 0.012, 1.76);
 
+  // The asphalt continues under the whole district. Pavement islands leave
+  // gaps for the intersecting streets, with the original plinth at grade.
+  block(group, asphalt, 0, roadY - 0.09, 0, 860, 0.18, 860);
+  for (let i = -4; i <= 4; i++) {
+    const z = avenue + blockZ * i,
+      x = crossStreet + blockX * i;
+    for (let j = -28; j <= 28; j++) {
+      const step = j * 4.1;
+      if (Math.abs(x) < 105 && Math.abs(step - avenue - blockZ * Math.round((step - avenue) / blockZ)) > 5)
+        block(group, paint, x, roadY + 0.007, step, 0.086, 0.014, 2.52);
+      if (
+        Math.abs(z) < 105 &&
+        Math.abs(step - crossStreet - blockX * Math.round((step - crossStreet) / blockX)) > 5
+      )
+        block(group, paint, step, roadY + 0.007, z, 2.52, 0.014, 0.086);
+    }
+  }
+  for (let i = 0; i < 9; i++) {
+    block(group, paint, crossStreet - 3 + 0.75 * i, roadY + 0.008, 10.8, 0.35, 0.016, 1.76);
+    block(group, paint, -12.15, roadY + 0.008, avenue - 3 + 0.75 * i, 1.76, 0.016, 0.35);
+  }
+  for (let i = -2; i <= 2; i++) {
+    if (i !== 0) block(group, kerb, crossStreet + 30 + blockX * i, y - 0.043, 12.4, 52.8, 0.154, 0.2);
+    block(group, kerb, crossStreet + 30 + blockX * i, y - 0.043, 19.8, 52.8, 0.154, 0.2);
+    block(group, kerb, -21.3, y - 0.043, avenue - 29 + blockZ * i, 0.2, 0.154, 50.8);
+  }
   // The linear AO bake was ray traced from the tower meshes onto a 48 m
   // orthographic patch. Use world UVs independent of the tiling material UVs.
   const site = batch(group);
@@ -146,7 +156,7 @@ function skyDome(map: SiteMaps['sky'], haze: T.Color, time: { value: number }, g
 
 // One draw for the entire tree belt. Each species has three Cycles views
 // (6, 39 and 76 degrees). Interpolate them as the camera rises above the crown.
-function landscapeTrees(root: T.Group, y: number, maps: SiteMaps, haze: T.Color, time: { value: number }) {
+function neighbourhood(root: T.Group, y: number, maps: SiteMaps, haze: T.Color, time: { value: number }) {
   const occlusion = document.createElement('canvas');
   occlusion.width = occlusion.height = 1024;
   const ctx = occlusion.getContext('2d')!;
@@ -154,6 +164,13 @@ function landscapeTrees(root: T.Group, y: number, maps: SiteMaps, haze: T.Color,
   ctx.fillRect(0, 0, 1024, 1024);
   ctx.translate(512, 512);
   ctx.scale(4, 4);
+  const lightPools = document.createElement('canvas');
+  lightPools.width = lightPools.height = 1024;
+  const pools = lightPools.getContext('2d')!;
+  pools.fillStyle = 'black';
+  pools.fillRect(0, 0, 1024, 1024);
+  pools.translate(512, 512);
+  pools.scale(4, 4);
   const canopy = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
   canopy.addColorStop(0, 'rgba(0,0,0,.95)');
   canopy.addColorStop(0.15, 'rgba(0,0,0,.76)');
@@ -164,15 +181,9 @@ function landscapeTrees(root: T.Group, y: number, maps: SiteMaps, haze: T.Color,
   const data: number[] = [];
   let seed = 3721;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const hill = (x: number, z: number) =>
-    T.MathUtils.smoothstep(Math.hypot(x, z), 76, 205) *
-    T.MathUtils.smoothstep(Math.min(Math.abs(x + 17.6), Math.abs(z - 16.1)), 11, 41) *
-    (4 + 2 * Math.sin(x * 0.068) + 2 * Math.sin(z * 0.057));
   function tree(x: number, z: number, height: number, species: number) {
     const radius = height * [0.45, 0.6, 0.33][species];
-    if (z > 10.7 - radius && z < 21.5 + radius) return;
-    if (z < 12.5 && x > -23 - radius && x < -12.2 + radius) return;
-    data.push(x, y + hill(x, z) - 0.08, z, height, species, 0.65 + random() * 0.65, random());
+    data.push(x, y - 0.08, z, height, species, 0.65 + random() * 0.65, random());
     if (Math.max(Math.abs(x), Math.abs(z)) + radius * 1.4 < 128) {
       ctx.save();
       ctx.translate(x, z);
@@ -181,50 +192,59 @@ function landscapeTrees(root: T.Group, y: number, maps: SiteMaps, haze: T.Color,
       ctx.restore();
     }
   }
-  for (let z = -248; z <= 248; z += 8) {
-    for (let x = -248; x <= 248; x += 8) {
-      const px = x + random() * 7,
-        pz = z + random() * 7;
-      const distance = Math.hypot(px, pz);
-      if (distance < 32 || distance > 245 || random() < 0.075) continue;
-      const height = (7 + random() * 10) * T.MathUtils.smoothstep(distance, 8, 64);
-      tree(px, pz, height, random() < 0.58 ? 1 : random() < 0.5 ? 0 : 2);
-      if (distance < 98) tree(px - 3, pz + 4, height * (0.3 + random() * 0.5), 1);
-    }
-  }
-  for (let i = 0; i < 5; i++) {
-    tree(18 + random() * 2, 6 - i * 6, 5 + random() * 3, i % 2 ? 2 : 1);
-    tree(12 - i * 5.3, -17 - random() * 3, 4 + random() * 2, i % 3);
-    tree(-27 - random() * 2, 6 - i * 6, 7 + random() * 3, 1);
-  }
-  for (let i = -4; i <= 4; i++) if (Math.abs(i) > 1) tree(i * 7, 26, 5 + random() * 2, i % 2 ? 2 : 1);
 
+  // Bake contact under each footprint and its planting onto the same UV grid.
+  buildCity(root, y, time, tree, (x, z, w, d) => {
+    if (Math.max(Math.abs(x) + w / 2, Math.abs(z) + d / 2) > 121) return;
+    for (let i = 1; i <= 7; i++) {
+      ctx.fillStyle = 'rgba(0,0,0,' + 0.48 / i + ')';
+      ctx.fillRect(x - w / 2 - i * 0.58, z - d / 2 - i * 0.58, w + i * 1.16, d + i * 1.16);
+    }
+    ctx.fillStyle = canopy;
+    // Window spill on the footpath follows the time slider with no extra lights.
+    pools.fillStyle = 'rgba(255,255,255,.13)';
+    for (let i = 1; i < 8; i++) {
+      pools.fillRect(x - w / 2 - i * 0.44, z - d / 2 - i * 0.44, w + i * 0.88, d + i * 0.88);
+    }
+    pools.fillStyle = 'black';
+    pools.fillRect(x - w / 2, z - d / 2, w, d);
+  });
+  for (let i = 0; i < 4; i++) {
+    tree(17.5, 6.5 - i * 6.5, 4.6 + random() * 2, i % 3);
+    tree(11 - i * 6, -16, 4 + random() * 2, i % 3);
+    tree(-24.5, 6 - i * 6, 6 + random() * 2, 1);
+  }
   const shade = new T.CanvasTexture(occlusion);
   shade.channel = 1;
-  const g = new T.PlaneGeometry(800, 800, 160, 160).rotateX(-Math.PI / 2);
-  const uv = g.attributes.uv.clone();
-  for (let i = 0; i < uv.count; i++) {
-    const x = g.attributes.position.getX(i),
-      z = g.attributes.position.getZ(i);
-    uv.setXY(i, 0.5 + x / 256, 0.5 - z / 256);
-    g.attributes.position.setY(i, hill(x, z));
-    g.attributes.uv.setXY(i, x, -z);
+  const lightMap = new T.CanvasTexture(lightPools);
+  lightMap.channel = 1;
+  const paving = new T.MeshStandardMaterial({
+    emissiveMap: lightMap,
+    emissive: '#ad703c',
+    map: maps.paving,
+    color: '#9caabb',
+    roughness: 0.94,
+    aoMap: shade,
+  });
+  const pavement = new T.Group();
+  for (let i = -7; i <= 6; i++) {
+    for (let j = -6; j <= 7; j++) {
+      const cx = crossStreet + blockX * (i + 0.5),
+        cz = avenue + blockZ * (j - 0.5);
+      block(pavement, paving, cx, y - 0.1, cz, blockX - 7.2, 0.2, blockZ - 7.2);
+    }
   }
-  g.computeVertexNormals();
+  const islands = batch(pavement);
+  const mesh = islands.children[0] as T.Mesh;
+  mesh.castShadow = false;
+  const g = mesh.geometry,
+    p = g.getAttribute('position');
+  const uv = new T.BufferAttribute(new Float32Array(p.count * 2), 2);
+  for (let i = 0; i < p.count; i++) {
+    uv.setXY(i, 0.5 + p.getX(i) / 256, 0.5 - p.getZ(i) / 256);
+  }
   g.setAttribute('uv1', uv);
-  const grass = new T.Mesh(
-    g,
-    new T.MeshStandardMaterial({
-      map: maps.turf,
-      color: '#6acc94',
-      roughness: 1,
-      aoMap: shade,
-      aoMapIntensity: 1.18,
-    }),
-  );
-  grass.position.y = y;
-  grass.receiveShadow = true;
-  root.add(grass);
+  root.add(islands);
 
   const plane = new T.PlaneGeometry();
   const geometry = new T.InstancedBufferGeometry();
@@ -305,19 +325,25 @@ function landscapeTrees(root: T.Group, y: number, maps: SiteMaps, haze: T.Color,
   forest.castShadow = true;
   forest.customDepthMaterial = depth;
   root.add(forest);
+  return paving;
 }
 
 export function buildLandscape(root: T.Group, y: number, maps: SiteMaps) {
-  const fog = new T.Fog(0x99aaba, 169, 440);
+  const fog = new T.Fog(0x99aaba, 130, 470);
   const time = { value: 0 };
   streets(root, y, maps);
-  landscapeTrees(root, y - 0.14, maps, fog.color, time);
+  const paving = neighbourhood(root, y - 0.015, maps, fog.color, time);
   root.add(skyDome(maps.sky, fog.color, time, y));
   return {
     fog,
+    traffic: buildTraffic(root, y - 0.0875, time),
     light(t: number) {
       time.value = t;
-      fog.color.set('#5d7883').lerp(new T.Color('#232535'), t);
+      paving.emissiveIntensity = 0.25 * T.MathUtils.smoothstep(t, 0.5, 0.92);
+      fog.color
+        .set('#bccbd6')
+        .lerp(new T.Color('#8c7169'), T.MathUtils.smoothstep(t, 0.48, 0.9))
+        .lerp(new T.Color('#303449'), T.MathUtils.smoothstep(t, 0.87, 1));
     },
   };
 }

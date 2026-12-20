@@ -119,6 +119,10 @@ function createScene(
     h = 1;
   const ray = new T.Raycaster(),
     mouse = new T.Vector2();
+  let streetVisible = false,
+    trafficTimer = 0,
+    elapsed = 0,
+    lastFrame = 0;
   function invalidate() {
     if (!dead && visible && !frame) frame = requestAnimationFrame(render);
   }
@@ -176,6 +180,22 @@ function createScene(
       renderer.shadowMap.needsUpdate = true;
       dirty = false;
     }
+    // Preserve demand rendering in floor and room views. Limit idle traffic
+    // frames and stop scheduling them when the tower leaves the viewport.
+    if (tower && streetVisible && !reduced && !anim) {
+      const now = performance.now();
+      if (lastFrame) elapsed += Math.min(0.16, (now - lastFrame) / 1000);
+      lastFrame = now;
+      if (!trafficTimer && !frame)
+        trafficTimer = window.setTimeout(
+          () => {
+            trafficTimer = 0;
+            if (tower && streetVisible) invalidate();
+          },
+          small ? 62 : 40,
+        );
+    }
+    tower?.traffic(elapsed, camera);
     renderer.render(scene, camera);
   }
   function lighting() {
@@ -492,10 +512,18 @@ function createScene(
   const observer = new ResizeObserver(resize);
   observer.observe(host);
   resize();
-  const io = new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    if (visible) invalidate();
-  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      // At the top of the page the hero just touches the viewer. Browsers
+      // count that zero-area edge as intersecting, even with no street visible.
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting;
+      streetVisible = entry.intersectionRatio >= 0.1;
+      if (!streetVisible) lastFrame = 0;
+      if (visible) invalidate();
+    },
+    { threshold: [0, 0.1] },
+  );
   io.observe(host);
   return {
     action,
@@ -506,6 +534,7 @@ function createScene(
       sequence++;
       cancelAnimationFrame(anim);
       cancelAnimationFrame(frame);
+      clearTimeout(trafficTimer);
       io.disconnect();
       observer.disconnect();
       abort.abort();

@@ -304,6 +304,7 @@ export function buildTower(maps: SiteMaps) {
     storeys,
     height,
     fog: site.fog,
+    traffic: site.traffic,
     select(id?: Level) {
       const level = levels.find((l) => l.id === id);
       focus.visible = !!level;
